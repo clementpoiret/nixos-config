@@ -339,6 +339,9 @@ let
       '';
   claudeSandboxEnabled =
     applicationRegistry ? claude-code && hasCapability applicationRegistry.claude-code "bubblewrap";
+  claudeAgentCommands = map (prefix: "${lib.concatStringsSep " " prefix} *") (
+    import ../../lib/agent-commands.nix
+  );
   claudeBubblewrapProfile =
     if !claudeSandboxEnabled || bubblewrapProfile == null then
       null
@@ -1248,11 +1251,10 @@ in
           failIfUnavailable = true;
           # Like Codex, sandbox-blocked commands may rerun unsandboxed after approval, still under AppArmor.
           allowUnsandboxedCommands = true;
-          excludedCommands = [
-            "podman *"
-            "buildah *"
-          ];
+          # Guarded podman and buildah launchers must reach the container-engine broker from Claude's outer profile.
+          excludedCommands = claudeAgentCommands;
         };
+        permissions.allow = map (command: "Bash(${command})") claudeAgentCommands;
       };
     };
 

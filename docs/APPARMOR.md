@@ -97,9 +97,12 @@ Claude uses a separately named, always-enforced derivative of that broker. Its u
 Claude's exact Bubblewrap executable; it does not grant the capability to Claude's workload profile, Codex, or the
 shared `unpriv_bwrap` payload. Claude's managed settings require its command sandbox and fail closed if the backend is
 unavailable. As with Codex, a sandbox-blocked command may rerun without Bubblewrap only after permission approval, and
-it remains confined by Claude's outer AppArmor profile. Guarded `podman` and `buildah` commands are the only static
-Bubblewrap exclusions, allowing their exact launchers to enter the enforced container-engine broker from Claude's outer
-profile.
+it remains confined by Claude's outer AppArmor profile. `lib/agent-commands.nix` lists the command prefixes that both
+Claude and Codex run without approval: Claude's managed settings exclude them from Bubblewrap and allow them, and
+Home Manager writes them as Codex allow rules, whose matches bypass Codex's sandbox. The list includes the guarded
+`podman` and `buildah` launchers, which must enter the enforced container-engine broker from Claude's outer profile,
+and the `gh` and `glab` forge CLIs in full, including PR, merge, and API subcommands. It leaves out VCS pushes,
+deployments, and system switches.
 
 ### Guarded agent containers
 
