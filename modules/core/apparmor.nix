@@ -1246,10 +1246,14 @@ in
         sandbox = {
           enabled = true;
           failIfUnavailable = true;
-          allowUnsandboxedCommands = false;
+          # Unsandboxed retries still need permission approval and stay under Claude's AppArmor profile.
+          allowUnsandboxedCommands = true;
           excludedCommands = [
             "podman *"
             "buildah *"
+            "devenv *"
+            "uv *"
+            "ssh *"
           ];
         };
       };
