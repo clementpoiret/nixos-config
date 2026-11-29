@@ -95,13 +95,11 @@ Claude uses a separately named, always-enforced derivative of that broker. Its u
 `CAP_SYS_ADMIN` from the capability class so Claude's `apply-seccomp` helper can write `deny` to
 `/proc/self/setgroups` after creating a nested user namespace. The generator emits this broker transition only for
 Claude's exact Bubblewrap executable; it does not grant the capability to Claude's workload profile, Codex, or the
-shared `unpriv_bwrap` payload. Claude's managed settings still require its command sandbox and fail closed if the
-backend is unavailable. Claude may retry a sandbox-blocked command without Bubblewrap only after permission approval;
-such commands remain confined by Claude's outer AppArmor profile. Static Bubblewrap exclusions cover guarded `podman`
-and `buildah`, allowing their exact launchers to enter the enforced container-engine broker; `devenv` and `uv`, whose
-Nix, cache, and state paths the developer-execution rules already grant; and `ssh`, limited by Claude's SSH
-sensitive-access grants (`known_hosts` stays read-only). Excluded commands also require permission approval, but
-`devenv shell -- …`, `uv run …`, and remote `ssh` commands can wrap arbitrary commands.
+shared `unpriv_bwrap` payload. Claude's managed settings require its command sandbox and fail closed if the backend is
+unavailable. As with Codex, a sandbox-blocked command may rerun without Bubblewrap only after permission approval, and
+it remains confined by Claude's outer AppArmor profile. Guarded `podman` and `buildah` commands are the only static
+Bubblewrap exclusions, allowing their exact launchers to enter the enforced container-engine broker from Claude's outer
+profile.
 
 ### Guarded agent containers
 

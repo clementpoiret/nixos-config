@@ -1246,14 +1246,11 @@ in
         sandbox = {
           enabled = true;
           failIfUnavailable = true;
-          # Unsandboxed retries still need permission approval and stay under Claude's AppArmor profile.
+          # Like Codex, sandbox-blocked commands may rerun unsandboxed after approval, still under AppArmor.
           allowUnsandboxedCommands = true;
           excludedCommands = [
             "podman *"
             "buildah *"
-            "devenv *"
-            "uv *"
-            "ssh *"
           ];
         };
       };
