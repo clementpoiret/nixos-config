@@ -107,6 +107,9 @@ jobs:
           update_release_input ghostty-org/ghostty "$(latest_stable_tag ghostty-org/ghostty)"
           update_release_input herdrdev/herdr "$(latest_release_tag herdrdev/herdr)"
           update_release_input yorukot/superfile "$(latest_release_tag yorukot/superfile)"
+          # Rewritten input URLs invalidate their lock entries, and the herdr steps evaluate
+          # with --no-update-lock-file. `nix flake lock` relocks only inputs whose spec changed.
+          nix flake lock
           update_herdr_package herdr-core
           update_herdr_package herdr-app
 
