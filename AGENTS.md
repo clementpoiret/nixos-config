@@ -69,6 +69,8 @@
   across Bun updates. Switch back only if upstream gates release tags on a real Nix build with matching Bun.
 - `pkgs/herdr-app` and `pkgs/herdr-core` are adapted from nixpkgs PR #581031 until herdr-app ships a flake. CI bumps
   each to its latest `v*` tag with `nix-update --flake --version <x.y.z> --custom-dep zigDeps <package>` (verified).
+  Both Zig dependency fetchers replace Fontconfig's GitLab URL with Ghostty's mirror in `postUnpack`, before
+  `zig build --fetch=all`; package `postPatch` is too late for this separate fixed-output derivation.
   The app's `distribution/core-version` is a minimum, so the core tracks its own tags. Discover both packages' Rust
   sources when redirecting `/var/tmp` to `$TMPDIR`: enumerating files misses newly added tests and breaks sandboxed
   builds. Remote-shell fixtures need local store tools, but generated remote commands must stay free of local paths.

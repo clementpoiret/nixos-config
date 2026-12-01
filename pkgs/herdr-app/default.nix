@@ -53,12 +53,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-mO00lakVFzV2pDsMVR9l1N8IBSkFiMCN3Agk66/ePoQ=";
 
-  zigDeps = zig_0_16.fetchDeps {
-    inherit (finalAttrs) pname version;
-    src = "${finalAttrs.src}/vendor/ghostty";
-    fetchAll = true;
-    hash = "sha256-G9xbZ/pyQTDIfzG0h++i70a45zpwyYpZMBZfAnoOQw0=";
-  };
+  zigDeps =
+    (zig_0_16.fetchDeps {
+      inherit (finalAttrs) pname version;
+      src = "${finalAttrs.src}/vendor/ghostty";
+      fetchAll = true;
+      hash = "sha256-G9xbZ/pyQTDIfzG0h++i70a45zpwyYpZMBZfAnoOQw0=";
+    }).overrideAttrs
+      {
+        # The GitLab download redirects to unreachable object storage; use Ghostty's mirror.
+        postUnpack = ''
+          substituteInPlace "$sourceRoot/pkg/fontconfig/build.zig.zon" \
+            --replace-fail \
+            'https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.3/fontconfig-2.18.3.tar.xz' \
+            'https://deps.files.ghostty.org/N-V-__8AAOgqbADacob-q2_DMQlmgaG4xKHRuW-6PJ4oJzMZ.tar.xz'
+        '';
+      };
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
