@@ -14,10 +14,8 @@
 
 # Dependency updates
 
-- Nix 2.35 can report unmaterialized source paths from `nix flake metadata`; a one-time prefetch stops helping after
-  package edits. CI must use the patched `.#nix-update` (build and repeated dirty-flake evaluations verified), not the
-  unpatched Nixpkgs tool. Use prefetch's `storePath`: metadata's path can predate its lockfile writes (fixture verified).
-  See the README workaround inventory for removal criteria.
+- Use nix-update 1.17 or newer for Herdr updates: it prefetches each edited flake snapshot for Nix 2.35 and updates
+  `zigDeps` natively. Passing `--custom-dep zigDeps` would update the same dependency twice.
 - Binary updaters: `python3 pkgs/update-proton.py` and `python3 pkgs/update-brave.py` (both verified; GnuPG must be on
   PATH). They pin vendor checksums, which Nix verifies. Brave's checksum file and Bridge's feed and DEB are verified
   against public keys pinned from the vendors' signing-key pages; key rotations need review and stay outside CI's update
@@ -66,7 +64,7 @@
   refreshing `nix/hashes.json`, `check-nix.yml` runs only `nix eval`, and `inputs.nixpkgs.follows` breaks FOD hashes
   across Bun updates. Switch back only if upstream gates release tags on a real Nix build with matching Bun.
 - `pkgs/herdr-app` and `pkgs/herdr-core` are adapted from nixpkgs PR #581031 until herdr-app ships a flake. CI bumps
-  each to its latest `v*` tag with `nix-update --flake --version <x.y.z> --custom-dep zigDeps <package>` (verified).
+  each to its latest `v*` tag with `nix run .#nix-update -- --flake --version <x.y.z> <package>`.
   Both Zig dependency fetchers replace Fontconfig's GitLab URL with Ghostty's mirror in `postUnpack`, before
   `zig build --fetch=all`; package `postPatch` is too late for this separate fixed-output derivation.
   The app's `distribution/core-version` is a minimum, so the core tracks its own tags. Discover both packages' Rust

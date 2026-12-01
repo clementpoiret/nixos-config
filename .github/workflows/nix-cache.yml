@@ -101,7 +101,7 @@ jobs:
             fi
 
             nix run --no-update-lock-file .#nix-update -- \
-              --flake --version "${tag#v}" --custom-dep zigDeps "$package"
+              --flake --version "${tag#v}" "$package"
           }
 
           update_release_input ghostty-org/ghostty "$(latest_stable_tag ghostty-org/ghostty)"
