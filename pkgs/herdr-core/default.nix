@@ -134,11 +134,33 @@ rustPlatform.buildRustPackage (finalAttrs: {
       # The noexec fixture invokes its installer shell inside a generated command.
       substituteInPlace crates/herdr-core/tests/distribution.rs \
         --replace-fail '/usr/bin/sh' '${lib.getExe' bash "sh"}'
-      # Login capture needs a real shell in tests and env at runtime.
+      # Login capture needs a real shell in tests.
       substituteInPlace crates/herdr-core/tests/login_environment.rs \
         --replace-fail '/bin/bash' '${lib.getExe bash}'
-      substituteInPlace crates/herdr-core/src/platform/linux_login.rs \
-        --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
+    ''
+    +
+      lib.optionalString
+        (lib.versionAtLeast finalAttrs.version "0.1.21" && lib.versionOlder finalAttrs.version "0.1.23")
+        ''
+          # Before the built-in dumper, login capture ran /usr/bin/env.
+          substituteInPlace crates/herdr-core/src/platform/linux_login.rs \
+            --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
+        ''
+    + lib.optionalString (lib.versionAtLeast finalAttrs.version "0.1.23") ''
+      # Match Session::program: fake SSH clears the environment, and the build account has no usable login shell.
+      substituteInPlace crates/herdr-core/tests/common/mod.rs \
+        --replace-fail ' HC_SESSION=test HC_SETTLE_MS=0 ' ' SHELL=/bin/sh HC_SESSION=test HC_SETTLE_MS=0 '
+
+      # Implicit login capture discards the caller's PATH before running the profile.
+      substituteInPlace crates/herdr-core/tests/login_environment.rs \
+        --replace-fail 'wc -l' '${lib.getExe' coreutils "wc"} -l' \
+        --replace-fail 'head -c' '${lib.getExe' coreutils "head"} -c' \
+        --replace-fail 'touch \"' '${lib.getExe' coreutils "touch"} \"' \
+        --replace-fail 'sleep ' '${lib.getExe' coreutils "sleep"} '
+
+      # Resume reopens the fixture's interactive Bash to load its startup files.
+      substituteInPlace crates/herdr-core/tests/resume.rs \
+        --replace-fail 'Path::new("/bin/bash")' 'Path::new("${lib.getExe bash}")'
     '';
 
   preBuild = ''

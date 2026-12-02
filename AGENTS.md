@@ -75,11 +75,12 @@
   them, and Nix's sandbox supplies `/bin/sh` but not `/bin/bash`.
   Core's noexec installer fixture (from 0.1.21) needs util-linux on the check PATH and a packaged shell instead of
   `/usr/bin/sh` inside its generated commands; its login-environment fixtures also need packaged Bash for `SHELL` and
-  the matching log assertions. Keep these substitutions version-guarded while 0.1.20 remains pinned;
-  both source versions, a real noexec mount, and the full 0.1.21 package suite/install checks were verified.
-  Core's Linux SSH login capture also invokes `/usr/bin/env` at runtime from 0.1.21; substitute coreutils' `env`, not
-  only the fixture shell, or successful login profiles silently fall back without their exports (sandboxed capture
-  of the actual source script verified).
+  the matching log assertions. Core 0.1.21–0.1.22 capture SSH login exports through `/usr/bin/env`; use coreutils'
+  `env` there or successful login profiles silently lose their exports. Core 0.1.23 has a built-in dumper and no
+  `linux_login.rs`; its implicit login capture runs profiles with a clean `PATH`, so give test profiles explicit tool
+  paths rather than changing the runtime's login environment. Fake SSH peers clear `SHELL`; supply `/bin/sh` as
+  `Session::program` does or the remote picker inherits the Nix build account's unusable shell. The resume suite
+  also needs packaged Bash: spawning a replacement reuses the fixture's configured interactive shell.
   Remote-install tests use a local release archive and upstream's manifest generator; forward `HERDR_RELEASES_URL`
   through the common fixture's cleared environment. Fake SSH peers share the sandbox's store, unlike real remotes.
   Core's watchdog aborts the test process, discarding libtest's captured output; keep uncaptured test diagnostics so
@@ -88,6 +89,8 @@
   replacement exits without starting. The install check delays `close` with strace to expose this race deterministically.
   App render checks need debug assertions for GPUI bounds and explicit fontconfig fonts for text screenshots; the Cargo
   install hook preserves the release binaries built before checks.
+  App's background-job fixture (from 0.1.18) silently skips without util-linux `script`. Keep it on the check PATH
+  and substitute packaged Bash in both the generated PTY command and the child test.
   App's `/bin/test` substitution applies only to 0.1.13–0.1.14: 0.1.15 uses the shell builtin, so applying the old
   replacement makes `postPatch` fail. Keep its upper version bound until the older pin is retired.
 - Ghostty's flake install check validates launcher paths without executing Ghostty; keep it enabled for host-optimized

@@ -27,6 +27,7 @@
   writableTmpDirAsHomeHook,
   xdg-utils,
   herdr-core,
+  util-linux,
   versionCheckHook,
 }:
 let
@@ -138,7 +139,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
       ''
         substituteInPlace src/core_bin.rs \
           --replace-fail 'Command::new("/bin/test")' 'Command::new("${lib.getExe' coreutils "test"}")'
-      '';
+      ''
+  + lib.optionalString (lib.versionAtLeast finalAttrs.version "0.1.18") ''
+    # The background-job fixture needs Bash job control in a real PTY.
+    substituteInPlace src/mods.rs \
+      --replace-fail 'run_blocking("/bin/bash"' 'run_blocking("${lib.getExe bash}"' \
+      --replace-fail 'exec /bin/bash' 'exec ${lib.getExe bash}'
+  '';
 
   preBuild = ''
     export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
@@ -153,7 +160,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     git
     # Some tests run programs in $HOME.
     writableTmpDirAsHomeHook
-  ];
+  ]
+  # The background-job fixture skips without script(1).
+  ++ lib.optional (lib.versionAtLeast finalAttrs.version "0.1.18") util-linux;
 
   # GPUI records element bounds only with debug assertions. Keep the installed build in release mode.
   checkType = "debug";
