@@ -274,16 +274,6 @@ let
       )
     )
   );
-  userEnvironmentReadRoots = lib.optional (
-    username != null
-    && lib.hasAttrByPath [
-      "environment"
-      "etc"
-      "profiles/per-user/${username}"
-      "source"
-    ] config
-  ) config.environment.etc."profiles/per-user/${username}".source;
-
   # One alternation per store path compiles several times faster than one rule per suffix.
   closureMapRules = [ "$path/{share/**,**.node,lib/**.so*,lib64/**.so*} mr" ];
   closureReadRules = [ "$path{,/etc/**,/lib/**,/lib64/**} r" ] ++ closureMapRules;
@@ -293,17 +283,14 @@ let
   sourceReadRules = path: ''
     ${path}{,/**} r,
   '';
-  profileDataReadRules = path: ''
-    ${path}/share/{hunspell,mime}/{,**} r,
-  '';
   # Application profiles read the whole store, so their closures only add library mapping.
   sessionClosureRules =
     closureRulesFor closureMapRules "local-session-read-only"
       sessionPackageReadRoots;
   sessionReadRules = pkgs.writeText "apparmor-local-session-read-only" ''
     ${lib.concatMapStrings sourceReadRules etcReadRoots}
-    ${lib.concatMapStrings profileDataReadRules ([ config.system.path ] ++ userEnvironmentReadRoots)}
 
+    # This already covers store-backed MIME and spelling data without referencing entire profiles.
     /nix/store/** r,
   '';
 

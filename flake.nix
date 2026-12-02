@@ -283,10 +283,6 @@
                 path = cfg.pkgs.flake.herdr;
               }
               {
-                name = "${hostName}-herdr-app";
-                path = cfg.pkgs.herdr-app;
-              }
-              {
                 name = "${hostName}-hylki";
                 path = cfg.pkgs.flake.hylki;
               }
@@ -332,7 +328,6 @@
           };
           inherit herdr-core;
           herdr-app = pkgs-unstable.callPackage ./pkgs/herdr-app { inherit herdr-core; };
-          inherit (pkgs-unstable) nix-update;
           proton-pass = pkgs-unstable.callPackage ./pkgs/proton-pass { };
           proton-pass-beta = pkgs-unstable.callPackage ./pkgs/proton-pass { channel = "beta"; };
           proton-pass-cli = pkgs-unstable.callPackage ./pkgs/proton-pass-cli { };

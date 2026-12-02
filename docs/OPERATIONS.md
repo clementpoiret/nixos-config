@@ -126,9 +126,9 @@ Prefer one input or one related input group per update when debugging breakage.
 The GitHub Actions workflow evaluates every flake check and builds selected shared
 checks plus both host toplevels on pushes to `main`. Scheduled runs occur on
 Wednesday and Sunday at 03:17 in `Europe/Paris`; manual dispatch uses the same
-update workflow. These runs update Ghostty, Herdr, Superfile, Logseq, Proton
-packages, and Brave release pins, the local Herdr app and core
-packages, plus all flake inputs. After the checks and both host builds succeed,
+update workflow. These runs update Ghostty, Herdr, Superfile, Logseq, Proton,
+Brave, and the Herdr App and Core binary pins, plus all flake inputs.
+After the checks and both host builds succeed,
 the allowlisted dependency files are committed and pushed directly to `main`.
 The host jobs run in parallel; shared checks wait for both to succeed and finish
 publishing their selected outputs, then reuse those outputs from Cachix. Shared
@@ -150,7 +150,9 @@ this cleanup step from running. Kernel outputs are maintained in
 cached individually instead of the aggregate modules trees, which reference the
 kernel. CI rejects curated closures containing kernel outputs before uploading.
 CI does not watch builds for uploads; complete host configurations are built only
-for validation.
+for validation. Herdr App and Core are repackaged from checksum-pinned vendor
+archives and are not uploaded to Cachix. The older `herdr` flake package is
+compiled and cached separately.
 
 ## Hardening changes
 

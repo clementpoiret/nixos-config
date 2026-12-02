@@ -16,7 +16,7 @@ BINARY = sys.argv.pop(1)
 
 
 class RestartTest(unittest.TestCase):
-    def test_restart_releases_the_lock_before_closing_clients(self):
+    def test_restart_succeeds_when_descriptor_cleanup_is_slow(self):
         with tempfile.TemporaryDirectory(prefix="hc-restart-") as temporary:
             root = Path(temporary)
             env = {

@@ -1,0 +1,10 @@
+{
+  "app": {
+    "version": "0.1.18",
+    "sha256": "8a11edd79dd40b349f7286cf51910b62e21136daf8f03005a9fd2c4dc5830f83"
+  },
+  "core": {
+    "version": "0.1.23",
+    "sha256": "c2779a183d8dae5183e08a3492b7fcb24e95d5da26386428365a884a9c02066d"
+  }
+}

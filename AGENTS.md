@@ -14,8 +14,6 @@
 
 # Dependency updates
 
-- Use nix-update 1.17 or newer for Herdr updates: it prefetches each edited flake snapshot for Nix 2.35 and updates
-  `zigDeps` natively. Passing `--custom-dep zigDeps` would update the same dependency twice.
 - Binary updaters: `python3 pkgs/update-proton.py` and `python3 pkgs/update-brave.py` (both verified; GnuPG must be on
   PATH). They pin vendor checksums, which Nix verifies. Brave's checksum file and Bridge's feed and DEB are verified
   against public keys pinned from the vendors' signing-key pages; key rotations need review and stay outside CI's update
@@ -63,36 +61,12 @@
   (`#60957`) can stall without merging, `tag-release.sh` rewrites `package.json` and `bun.lock` at tag time without
   refreshing `nix/hashes.json`, `check-nix.yml` runs only `nix eval`, and `inputs.nixpkgs.follows` breaks FOD hashes
   across Bun updates. Switch back only if upstream gates release tags on a real Nix build with matching Bun.
-- `pkgs/herdr-app` and `pkgs/herdr-core` are adapted from nixpkgs PR #581031 until herdr-app ships a flake. CI bumps
-  each to its latest `v*` tag with `nix run .#nix-update -- --flake --version <x.y.z> <package>`.
-  Both Zig dependency fetchers replace Fontconfig's GitLab URL with Ghostty's mirror in `postUnpack`, before
-  `zig build --fetch=all`; package `postPatch` is too late for this separate fixed-output derivation.
-  The app's `distribution/core-version` is a minimum, so the core tracks its own tags. Discover both packages' Rust
-  sources when redirecting `/var/tmp` to `$TMPDIR`: enumerating files misses newly added tests and breaks sandboxed
-  builds. Remote-shell fixtures need local store tools, but generated remote commands must stay free of local paths.
-  Core's mocked macOS signing fixtures also run on Linux and need jq on the check PATH.
-  Generated Bash shebangs inside Rust test strings need store paths before compilation: `patchShebangs` cannot see
-  them, and Nix's sandbox supplies `/bin/sh` but not `/bin/bash`.
-  Core's noexec installer fixture (from 0.1.21) needs util-linux on the check PATH and a packaged shell instead of
-  `/usr/bin/sh` inside its generated commands; its login-environment fixtures also need packaged Bash for `SHELL` and
-  the matching log assertions. Core 0.1.21–0.1.22 capture SSH login exports through `/usr/bin/env`; use coreutils'
-  `env` there or successful login profiles silently lose their exports. Core 0.1.23 has a built-in dumper and no
-  `linux_login.rs`; its implicit login capture runs profiles with a clean `PATH`, so give test profiles explicit tool
-  paths rather than changing the runtime's login environment. Fake SSH peers clear `SHELL`; supply `/bin/sh` as
-  `Session::program` does or the remote picker inherits the Nix build account's unusable shell. The resume suite
-  also needs packaged Bash: spawning a replacement reuses the fixture's configured interactive shell.
-  Remote-install tests use a local release archive and upstream's manifest generator; forward `HERDR_RELEASES_URL`
-  through the common fixture's cleared environment. Fake SSH peers share the sandbox's store, unlike real remotes.
-  Core's watchdog aborts the test process, discarding libtest's captured output; keep uncaptured test diagnostics so
-  watchdog and panic messages survive an abort. This is diagnostic policy, not a workaround for hung tests.
-  Keep Core's startup lock inside the server future: Tokio otherwise closes clients before releasing the lock, so a
-  replacement exits without starting. The install check delays `close` with strace to expose this race deterministically.
-  App render checks need debug assertions for GPUI bounds and explicit fontconfig fonts for text screenshots; the Cargo
-  install hook preserves the release binaries built before checks.
-  App's background-job fixture (from 0.1.18) silently skips without util-linux `script`. Keep it on the check PATH
-  and substitute packaged Bash in both the generated PTY command and the child test.
-  App's `/bin/test` substitution applies only to 0.1.13–0.1.14: 0.1.15 uses the shell builtin, so applying the old
-  replacement makes `postPatch` fail. Keep its upper version bound until the older pin is retired.
+- `python3 pkgs/update-herdr.py` pins App and Core from their Linux release manifests. App's `core_min` is only a
+  lower bound; Core follows its own feed. Retain the exact static Core ELF for remote copies and its upstream build ID.
+  Keep the delayed-close restart install check: Core 0.1.23's client waits for the old Core's lock without a source patch.
+  App detects an in-place updatable install by looking for `herdr-app.svg` next to its executable; keep the icon under
+  `share/icons` and use RUNPATH for dlopened graphics libraries, not `LD_LIBRARY_PATH` inherited by terminals.
+  App and Core are not Cachix roots; the separate, host-optimized `pkgs.flake.herdr` still is.
 - Ghostty's flake install check validates launcher paths without executing Ghostty; keep it enabled for host-optimized
   builds on generic CI runners. Its documentation and resource generators use the build CPU, independently of `-Dcpu`
   (verified in the upstream build sources).
@@ -107,6 +81,8 @@
 - Cachix pushes recursive closures: keep kernel outputs and aggregate modules trees out of host roots and cache
   `boot.extraModulePackages` individually. Push roots explicitly rather than watching build dependencies; CI rejects
   roots containing kernel outputs.
+- AppArmor's shared `/nix/store/** r` already covers profiles' MIME and spelling data. Do not add explicit
+  references to the system or Home Manager profiles for those reads: the cached policy would retain every package.
 
 # Application theming
 
