@@ -31,11 +31,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lumen = {
-      url = "github:jnsahaj/lumen";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     niri = {
       # url = "github:sodiboo/niri-flake";
       url = "github:sodiboo/niri-flake/e43ef13f23c2c7ae5b10e842745cb345faff4f40"; # 26.04
@@ -75,11 +70,6 @@
       flake = false;
     };
 
-    superfile = {
-      url = "github:yorukot/superfile/v1.6.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     antigravity = {
       url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -95,14 +85,6 @@
     clementpoiret-skills = {
       url = "github:clementpoiret/skills";
       flake = false;
-    };
-    herdr = {
-      url = "github:herdrdev/herdr/v0.9.5";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    hylki = {
-      url = "github:clementpoiret/hylki-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     t3code = {
       url = "github:clementpoiret/t3code-flake";
@@ -130,10 +112,7 @@
       codex-cli,
       ghostty,
       # helium,
-      herdr,
       home-manager,
-      hylki,
-      lumen,
       # orion-browser,
       niri,
       nix-cachyos-kernel,
@@ -142,7 +121,6 @@
       nixpkgs-master,
       nixpkgs-stable,
       stylix,
-      superfile,
       t3code,
       ...
     }@inputs:
@@ -164,17 +142,17 @@
         name: upstream:
         upstream.overrideAttrs (oldAttrs: {
           postFixup = (oldAttrs.postFixup or "") + ''
-            wrapProgram "$out/bin/${name}" \
-              --prefix PATH : ${agentContainerTools}/bin \
-              --set-default HERDR_AGENT ${name}
+            wrapProgram "$out/bin/${name}" --prefix PATH : ${agentContainerTools}/bin
           '';
         });
       antigravityCli = antigravity.packages.${system}.google-antigravity-cli;
       claudeCode = wrapAgent "claude" claude-code.packages.${system}.default;
       codexCli = wrapAgent "codex" codex-cli.packages.${system}.default;
+      opencodeBin = pkgs-unstable.callPackage ./pkgs/opencode-bin { };
       t3codeOverrides = {
         codex = codexCli;
         claude-code = claudeCode;
+        opencode = opencodeBin;
         antigravity-cli = antigravityCli;
         enableCodex = true;
         enableClaude = true;
@@ -193,19 +171,7 @@
         codex-cli = codexCli;
         ghostty = ghostty.packages.${system}.ghostty-releasefast;
         # helium = helium.packages.${system}.default;
-        herdr = herdr.packages.${system}.default;
-        hylki = hylki.packages.${system}.default.overrideAttrs (old: {
-          buildInputs = old.buildInputs ++ [ pkgs-unstable.sqlite ];
-        });
-        lumen = lumen.packages.${system}.lumen.overrideAttrs (old: {
-          # Nixpkgs' Rust hooks select native libraries instead of vendored copies.
-          buildInputs = old.buildInputs ++ [
-            pkgs-unstable.libgit2
-            pkgs-unstable.zlib
-          ];
-        });
         # orion-browser = orion-browser.packages.${system}.default;
-        superfile = superfile.packages.${system}.default;
         t3code = t3code.packages.${system}.t3code.override t3codeOverrides;
         t3code-desktop = t3code.packages.${system}.t3code-desktop.override t3codeOverrides;
       };
@@ -279,14 +245,6 @@
                 path = cfg.pkgs.ghostty-host;
               }
               {
-                name = "${hostName}-herdr";
-                path = cfg.pkgs.flake.herdr;
-              }
-              {
-                name = "${hostName}-hylki";
-                path = cfg.pkgs.flake.hylki;
-              }
-              {
                 name = "${hostName}-niri";
                 path = cfg.pkgs.niri-host;
               }
@@ -328,6 +286,8 @@
           };
           inherit herdr-core;
           herdr-app = pkgs-unstable.callPackage ./pkgs/herdr-app { inherit herdr-core; };
+          hylki = pkgs-unstable.callPackage ./pkgs/hylki { };
+          opencode-bin = opencodeBin;
           proton-pass = pkgs-unstable.callPackage ./pkgs/proton-pass { };
           proton-pass-beta = pkgs-unstable.callPackage ./pkgs/proton-pass { channel = "beta"; };
           proton-pass-cli = pkgs-unstable.callPackage ./pkgs/proton-pass-cli { };

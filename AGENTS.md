@@ -37,8 +37,6 @@
 - Rayburst's Tauri state is `dev.aninsomniacy.rayburst` and its native browser host `dev.aninsomniacy.rayburst.browser`.
   Registration atomically replaces JSON manifests through `.tmp*` files in the browser directories; its tray uses D-Bus,
   not runtime PNG files.
-- Lumen's `libgit2-sys` 0.18 requires system libgit2 >=1.9.2 and <1.10 when Nixpkgs disables vendoring. Keep libgit2
-  and zlib in its `buildInputs` (verified with an isolated pkg-config/link/run probe against libgit2 1.9.7).
 - Measured boot: preserve the PCR 4 alternative budget in `modules/core/bootloader.nix` (bootloader versions × retained
   generations × specialisations). Host builds do not exercise the live TPM policy update; see `docs/MEASURED-BOOT.md`
   for the NH error.
@@ -57,16 +55,21 @@
 - Preserve CachyOS's `release` input, independent nixpkgs, and `overlays.pinned` to keep cache compatibility. GitHub
   runners need the kernel cache in `cachix-action.extraPullNames`; NixOS `nix.settings` do not apply there.
   Custom kernels need `kernelModuleSignOverride` to sign stripped modules and emit `.ko.cer` files. See `docs/KERNEL.md`.
-- Use `pkgs.opencode` from `nixos-unstable` rather than `github:anomalyco/opencode`: upstream's `bot-nix-hashes` PR
-  (`#60957`) can stall without merging, `tag-release.sh` rewrites `package.json` and `bun.lock` at tag time without
-  refreshing `nix/hashes.json`, `check-nix.yml` runs only `nix eval`, and `inputs.nixpkgs.follows` breaks FOD hashes
-  across Bun updates. Switch back only if upstream gates release tags on a real Nix build with matching Bun.
+- `python3 pkgs/update-opencode.py` follows the V2 CLI's `latest` feed at `opencode.ai`, not GitHub's V1 releases.
+  Pin the official `@opencode/cli-linux-x64` tarball with npm's SHA-512. Do not strip the embedded Bun payload;
+  keep OpenTUI's native library paths, version/completion install checks, and `OPENCODE_DISABLE_AUTOUPDATE`.
+  The selected binary requires AVX2, which both hosts support; use the upstream baseline variant if that changes.
+  Wire both T3 Code entry points to `opencode-bin` or they can pull the Nixpkgs source build back into the system.
+- `python3 pkgs/update-hylki.py` pins the stable upstream DEB by its GitHub asset digest. Install only `usr/`;
+  the vendor payload already incorporates SQLCipher. Keep the GTK wrapper's TLS and GStreamer plugins and check
+  real startup with an isolated Secret Service session without portal activation. Setting `cache-encryption` to
+  `on` in the fixture's Hylki config exercises migration and reopening of an encrypted cache.
 - `python3 pkgs/update-herdr.py` pins App and Core from their Linux release manifests. App's `core_min` is only a
   lower bound; Core follows its own feed. Retain the exact static Core ELF for remote copies and its upstream build ID.
   Keep the delayed-close restart install check: Core 0.1.23's client waits for the old Core's lock without a source patch.
   App detects an in-place updatable install by looking for `herdr-app.svg` next to its executable; keep the icon under
   `share/icons` and use RUNPATH for dlopened graphics libraries, not `LD_LIBRARY_PATH` inherited by terminals.
-  App and Core are not Cachix roots; the separate, host-optimized `pkgs.flake.herdr` still is.
+  App and Core are not Cachix roots. The legacy `herdr` flake and its separate config are no longer used.
 - Ghostty's flake install check validates launcher paths without executing Ghostty; keep it enabled for host-optimized
   builds on generic CI runners. Its documentation and resource generators use the build CPU, independently of `-Dcpu`
   (verified in the upstream build sources).

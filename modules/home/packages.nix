@@ -148,7 +148,7 @@ in
       # Networking
       aria2 # Multi-source command-line download utility
       dnsutils # DNS lookup utilities (dig, host, nslookup)
-      flake.hylki # GNOME-native email client
+      hylki # GNOME-native email client
       rayburst # Download manager
       protonmail-desktop-beta
       protonmail-bridge
@@ -274,7 +274,7 @@ in
       # libation # Extract audio books
       libnotify # Desktop notification library
       logseq-appimage # Manually using AppImage because plugins are broken in the nixpkgs version
-      opencode
+      opencode-bin
       # poweralertd # Power alert daemon (low battery/etc.)
       qbittorrent
       qmk

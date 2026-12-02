@@ -51,7 +51,7 @@ in
 
   programs.superfile = {
     enable = true;
-    package = pkgs.flake.superfile;
+    package = pkgs.superfile;
 
     settings = {
       theme = "rose-pine";

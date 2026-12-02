@@ -32,7 +32,6 @@
       nix-test = "nh os test";
       nix-flake-update = "nix flake update --flake ~/nixos-config";
     };
-    # Keep `devenv hook fish | source` disabled: it currently breaks herdr.
     interactiveShellInit = ''
       fish_vi_key_bindings
       set fish_greeting # Disable greeting

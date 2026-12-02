@@ -70,7 +70,6 @@ in
       _final: prev:
       let
         quickshellHost = cxxFor prev.quickshell;
-        herdrHost = rustFor prev.flake.herdr;
         niriBuildTools = inputs.niri.packages.${prev.stdenv.buildPlatform.system}.niri-unstable;
         # Build the pinned source with the host libraries: Mesa is loaded from
         # /run/opengl-driver and can require a newer glibc than flake packages use.
@@ -86,7 +85,6 @@ in
       {
         flake = prev.flake // {
           ghostty = ghosttyHost;
-          herdr = herdrHost;
         };
 
         quickshell-host = quickshellHost;
