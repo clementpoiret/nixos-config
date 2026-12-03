@@ -24,9 +24,10 @@
 - Reuse Brave's builder from `nixpkgs-master` through the host's `callPackage`, not `master.brave`, so its runtime and
   graphics libraries use the same package set. `master` is added after the local overlay, so use `final.master` and
   append paths without string-coercing `pkgs.path` (verified by flake evaluation).
-- Keep Mail and Pass on nixpkgs' Electron so their AppArmor execution rules apply. Pass's native `.node` modules
-  must be unpacked from the ASAR and patched against `libxkbcommon` and `libgcc`; only its install check, which loads
-  them through Electron's ASAR resolver, exercises this.
+- Keep Mail and Pass on nixpkgs' Electron so their AppArmor execution rules apply. Pass's ASAR `package.json` declares
+  its main entry: 1.44.0 points to a directory with `index.js`, while 1.45.0 points directly to `index.cjs`. Its native
+  `.node` modules must be unpacked from the ASAR and patched against `libxkbcommon` and `libgcc`; only its install
+  check, which loads them through Electron's ASAR resolver, exercises this.
 - Bridge's Go executable segfaults after patchelf 0.19.2. Keep the package-local 0.15.2 pin, its runtime version install
   check, and DEB signature verification.
 - Zotero's Gecko major must match `GECKO_VERSION_LINUX` in `app/config.sh` of `pkgs.zotero.src`; flake evaluation does
@@ -81,6 +82,7 @@
 - Shared checks must wait for host cache publication and authenticate even with `skipPush`: the cache is private.
   Include host AppArmor profile directories in the roots; generating their closure rules builds the applications.
   `cachePaths` exposes individual members so failed builds can publish completed selections without realizing the root.
+  Filter those paths by Nix store validity, not disk presence: cancelled builds can leave unregistered outputs.
 - Cachix pushes recursive closures: keep kernel outputs and aggregate modules trees out of host roots and cache
   `boot.extraModulePackages` individually. Push roots explicitly rather than watching build dependencies; CI rejects
   roots containing kernel outputs.

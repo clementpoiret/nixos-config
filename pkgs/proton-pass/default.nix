@@ -4,6 +4,7 @@
   fetchurl,
   dpkg,
   asar,
+  jq,
   makeWrapper,
   electron,
   autoPatchelfHook,
@@ -27,6 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     dpkg
     asar
+    jq
     makeWrapper
     autoPatchelfHook
   ];
@@ -40,7 +42,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # Match nixpkgs' Electron integration so the existing AppArmor policy applies.
   preInstall = ''
     asar extract usr/lib/proton-pass/resources/app.asar tmp
-    substituteInPlace tmp/.webpack/main/index.js \
+    main="tmp/$(jq -er '.main' tmp/package.json)"
+    if [[ -d "$main" ]]; then
+      main="$main/index.js"
+    fi
+    substituteInPlace "$main" \
       --replace-fail "process.resourcesPath" "'$out/share/proton-pass'"
     # Native modules must remain outside the ASAR so Nix can patch their libraries.
     asar pack tmp usr/lib/proton-pass/resources/app.asar --unpack '*.node'

@@ -10,9 +10,11 @@ root="$(jq -er '.root' <<<"$manifest")"
 mapfile -t candidates < <(jq -r '.paths[]' <<<"$manifest")
 
 # A failed package must not prevent caching other completed, explicitly selected outputs.
+# Cancelled builds can leave paths on disk that Nix has not registered as valid.
+invalid="$(nix-store --check-validity --print-invalid "${candidates[@]}" "$root")"
 paths=()
 for path in "${candidates[@]}" "$root"; do
-  if [[ -e "$path" ]]; then
+  if ! grep -Fxq -- "$path" <<<"$invalid"; then
     paths+=("$path")
   fi
 done
@@ -33,6 +35,6 @@ if grep -Fxf <(printf '%s\n' "$kernel_outputs") <<<"$closure"; then
 fi
 
 cachix push clementpoiret "${paths[@]}"
-if [[ -e "$root" ]]; then
+if ! grep -Fxq -- "$root" <<<"$invalid"; then
   cachix pin clementpoiret "host-optimized-$host" "$root" --keep-revisions 1
 fi
