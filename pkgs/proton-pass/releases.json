@@ -1,10 +1,10 @@
 {
   "stable": {
-    "version": "1.44.0",
-    "hash": "sha512-cLmzwFB0p5y8jvypLDl01WyjStHX0sqAgXEWrz8PsaQCIFUPBa9aTckf91TFqvs3ixXb1ljVckHnEckjuU1PMA=="
+    "version": "1.45.0",
+    "hash": "sha512-UKl6/ecwdZ6g91O+MFCzvNiq3zZqCEbe+nwJTYf0Z9FfTGYwdTA3V6TMC4QBYgBHxSINIwMOv9P1VaNpYNfLeQ=="
   },
   "beta": {
-    "version": "1.44.0",
-    "hash": "sha512-cLmzwFB0p5y8jvypLDl01WyjStHX0sqAgXEWrz8PsaQCIFUPBa9aTckf91TFqvs3ixXb1ljVckHnEckjuU1PMA=="
+    "version": "1.45.0",
+    "hash": "sha512-UKl6/ecwdZ6g91O+MFCzvNiq3zZqCEbe+nwJTYf0Z9FfTGYwdTA3V6TMC4QBYgBHxSINIwMOv9P1VaNpYNfLeQ=="
   }
 }
