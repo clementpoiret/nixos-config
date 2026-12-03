@@ -78,7 +78,8 @@
 # CI caching
 
 - Add explicitly cached applications to `mkHostEntries` in `flake.nix`, not only to the workflow's build targets: the
-  per-host Cachix pins retain those roots.
+  per-host Cachix pins retain those roots. Cache the configured DMS greeter `duxQtBase.package` there when that option
+  exists: the later toplevel build does not upload it, and standalone Quickshell does not depend on it.
 - Shared checks must wait for host cache publication and authenticate even with `skipPush`: the cache is private.
   Include host AppArmor profile directories in the roots; generating their closure rules builds the applications.
   `cachePaths` exposes individual members so failed builds can publish completed selections without realizing the root.
