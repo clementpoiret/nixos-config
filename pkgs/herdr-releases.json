@@ -1,7 +1,7 @@
 {
   "app": {
-    "version": "0.1.18",
-    "sha256": "8a11edd79dd40b349f7286cf51910b62e21136daf8f03005a9fd2c4dc5830f83"
+    "version": "0.1.20",
+    "sha256": "d52ba97b72b319e0457bccf97489cbea5b636fdbfbf8e50732fb7d17c2bcd2d4"
   },
   "core": {
     "version": "0.1.23",
