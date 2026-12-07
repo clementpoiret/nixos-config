@@ -61,6 +61,9 @@
   keep OpenTUI's native library paths, version/completion install checks, and `OPENCODE_DISABLE_AUTOUPDATE`.
   The selected binary requires AVX2, which both hosts support; use the upstream baseline variant if that changes.
   Wire both T3 Code entry points to `opencode-bin` or they can pull the Nixpkgs source build back into the system.
+- Hy4ri's `antigravity-cli` wraps `agy` and overwrites `SSH_CONNECTION` to bypass desktop keyring integration.
+  Keep Home Manager and both T3 Code packages on the same CLI. An isolated `agy acp` initialize request checks
+  that the upstream wrapper works for ACP without requiring login.
 - `python3 pkgs/update-hylki.py` pins the stable upstream DEB by its GitHub asset digest. Install only `usr/`;
   the vendor payload already incorporates SQLCipher. Keep the GTK wrapper's TLS and GStreamer plugins and check
   real startup with an isolated Secret Service session without portal activation. Setting `cache-encryption` to

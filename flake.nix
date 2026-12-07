@@ -71,7 +71,7 @@
     };
 
     antigravity = {
-      url = "github:jacopone/antigravity-nix";
+      url = "github:Hy4ri/antigravity-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     claude-code = {
@@ -145,7 +145,7 @@
             wrapProgram "$out/bin/${name}" --prefix PATH : ${agentContainerTools}/bin
           '';
         });
-      antigravityCli = antigravity.packages.${system}.google-antigravity-cli;
+      antigravityCli = antigravity.packages.${system}.antigravity-cli;
       claudeCode = wrapAgent "claude" claude-code.packages.${system}.default;
       codexCli = wrapAgent "codex" codex-cli.packages.${system}.default;
       opencodeBin = pkgs-unstable.callPackage ./pkgs/opencode-bin { };
