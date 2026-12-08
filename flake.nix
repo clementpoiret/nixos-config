@@ -69,6 +69,10 @@
       url = "github:sahaj-b/ghostty-cursor-shaders";
       flake = false;
     };
+    hylki = {
+      url = "github:clementpoiret/hylki-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     antigravity = {
       url = "github:Hy4ri/antigravity-flake";
@@ -113,6 +117,7 @@
       ghostty,
       # helium,
       home-manager,
+      hylki,
       # orion-browser,
       niri,
       nix-cachyos-kernel,
@@ -171,6 +176,7 @@
         codex-cli = codexCli;
         ghostty = ghostty.packages.${system}.ghostty-releasefast;
         # helium = helium.packages.${system}.default;
+        hylki = hylki.packages.${system}.default;
         # orion-browser = orion-browser.packages.${system}.default;
         t3code = t3code.packages.${system}.t3code.override t3codeOverrides;
         t3code-desktop = t3code.packages.${system}.t3code-desktop.override t3codeOverrides;
@@ -290,7 +296,7 @@
           };
           inherit herdr-core;
           herdr-app = pkgs-unstable.callPackage ./pkgs/herdr-app { inherit herdr-core; };
-          hylki = pkgs-unstable.callPackage ./pkgs/hylki { };
+          inherit (pkgs-flake) hylki;
           opencode-bin = opencodeBin;
           proton-pass = pkgs-unstable.callPackage ./pkgs/proton-pass { };
           proton-pass-beta = pkgs-unstable.callPackage ./pkgs/proton-pass { channel = "beta"; };

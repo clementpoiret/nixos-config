@@ -64,10 +64,8 @@
 - Hy4ri's `antigravity-cli` wraps `agy` and overwrites `SSH_CONNECTION` to bypass desktop keyring integration.
   Keep Home Manager and both T3 Code packages on the same CLI. An isolated `agy acp` initialize request checks
   that the upstream wrapper works for ACP without requiring login.
-- `python3 pkgs/update-hylki.py` pins the stable upstream DEB by its GitHub asset digest. Install only `usr/`;
-  the vendor payload already incorporates SQLCipher. Keep the GTK wrapper's TLS and GStreamer plugins and check
-  real startup with an isolated Secret Service session without portal activation. Setting `cache-encryption` to
-  `on` in the fixture's Hylki config exercises migration and reopening of an encrypted cache.
+- Hylki's flake packages the official release DEBs and owns the release pin. Its upstream `runtime` check
+  exercises the wrapped binary, calendar time zones, and HTML mail rendering.
 - `python3 pkgs/update-herdr.py` pins App and Core from their Linux release manifests. App's `core_min` is only a
   lower bound; Core follows its own feed. Retain the exact static Core ELF for remote copies and its upstream build ID.
   Keep the delayed-close restart install check: Core 0.1.23's client waits for the old Core's lock without a source patch.

@@ -126,9 +126,9 @@ Prefer one input or one related input group per update when debugging breakage.
 The GitHub Actions workflow evaluates every flake check and builds selected shared
 checks plus both host toplevels on pushes to `main`. Scheduled runs occur on
 Wednesday and Sunday at 03:17 in `Europe/Paris`; manual dispatch uses the same
-update workflow. These runs update Ghostty, Logseq, Proton, Brave, Herdr App
-and Core, Hylki, and OpenCode, plus all flake inputs. Lumen and Superfile come
-from the pinned Nixpkgs package set.
+update workflow. These runs update all flake inputs (including Hylki) and
+the separately pinned versions of Ghostty, Logseq, Proton, Brave, Herdr, and
+OpenCode. Lumen and Superfile come from the pinned Nixpkgs package set.
 After the checks and both host builds succeed,
 the allowlisted dependency files are committed and pushed directly to `main`.
 The host jobs run in parallel; shared checks wait for both to succeed and finish
@@ -154,7 +154,8 @@ cached individually instead of the aggregate modules trees, which reference the
 kernel. CI rejects curated closures containing kernel outputs before uploading.
 CI does not watch builds for uploads; complete host configurations are built only
 for validation. Herdr App and Core, Hylki, and OpenCode are repackaged from
-checksum-pinned vendor archives and are not uploaded to Cachix.
+checksum-pinned vendor archives and are not uploaded to Cachix. Hylki's archive
+pin and packaging are maintained in [hylki-flake](https://github.com/clementpoiret/hylki-flake).
 
 ## Hardening changes
 

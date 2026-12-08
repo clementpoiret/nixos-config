@@ -511,6 +511,26 @@
         "type": "github"
       }
     },
+    "hylki": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796722974,
+        "narHash": "sha256-oZflQyDOw/RVanJ1inwgT4SUX1vvJwyHVeF+2s1XlzU=",
+        "owner": "clementpoiret",
+        "repo": "hylki-flake",
+        "rev": "5fe16dd9f6dfa235ae2587923705dee55df50229",
+        "type": "github"
+      },
+      "original": {
+        "owner": "clementpoiret",
+        "repo": "hylki-flake",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -839,6 +859,7 @@
         "ghostty": "ghostty",
         "ghosttyshaders": "ghosttyshaders",
         "home-manager": "home-manager",
+        "hylki": "hylki",
         "lanzaboote": "lanzaboote",
         "linkctl": "linkctl",
         "niri": "niri",
