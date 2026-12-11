@@ -152,7 +152,12 @@
         });
       antigravityCli = antigravity.packages.${system}.antigravity-cli;
       claudeCode = wrapAgent "claude" claude-code.packages.${system}.default;
-      codexCli = wrapAgent "codex" codex-cli.packages.${system}.default;
+      codexCli = wrapAgent "codex" (
+        # https://github.com/sadjow/codex-cli-nix/pull/198
+        codex-cli.packages.${system}.default.override (
+          args: nixpkgs.lib.optionalAttrs (args ? libz) { libz = pkgs-unstable.zlib; }
+        )
+      );
       opencodeBin = pkgs-unstable.callPackage ./pkgs/opencode-bin { };
       t3codeOverrides = {
         codex = codexCli;

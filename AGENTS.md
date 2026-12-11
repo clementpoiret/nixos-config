@@ -64,6 +64,8 @@
 - Hy4ri's `antigravity-cli` wraps `agy` and overwrites `SSH_CONNECTION` to bypass desktop keyring integration.
   Keep Home Manager and both T3 Code packages on the same CLI. An isolated `agy acp` initialize request checks
   that the upstream wrapper works for ACP without requiring login.
+- Codex puts its flake's Bubblewrap on PATH. Keep its Nixpkgs aligned with the AppArmor helper registration;
+  trace `codex sandbox -- /path/to/true` with `strace -f -e execve` to verify the exact `bwrap` path.
 - Hylki's flake packages the official release DEBs and owns the release pin. Its upstream `runtime` check
   exercises the wrapped binary, calendar time zones, and HTML mail rendering.
 - `python3 pkgs/update-herdr.py` pins App and Core from their Linux release manifests. App's `core_min` is only a
