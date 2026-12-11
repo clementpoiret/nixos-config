@@ -23,6 +23,11 @@ let
     inherit pname version src;
     postExtract = ''
       ${patchelf}/bin/patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} "$out/logseq"
+
+      # Electron's Node mode rejects Chromium flags, even when user namespaces are unavailable.
+      substituteInPlace "$out/AppRun" \
+        --replace-fail 'if [ $HAVE_NO_SANDBOX -eq 0 ] && ! unshare -Ur true 2>/dev/null ; then' \
+                       'if [ -z "''${ELECTRON_RUN_AS_NODE:-}" ] && [ $HAVE_NO_SANDBOX -eq 0 ] && ! unshare -Ur true 2>/dev/null ; then'
     '';
   };
 
