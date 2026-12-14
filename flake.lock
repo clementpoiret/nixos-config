@@ -518,11 +518,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797109104,
-        "narHash": "sha256-6lEezh6iy/yc8EDSL99YNb02rce2dgfTxsXiNHlVRgY=",
+        "lastModified": 1797192591,
+        "narHash": "sha256-COf55UiUP3LX1BxRq3fWIfhFNk/jxnQ2M59jfKcNphc=",
         "owner": "clementpoiret",
         "repo": "hylki-flake",
-        "rev": "f757a1efc472232ecca1cdd58252f58f5fa27b51",
+        "rev": "0aca94c3ceb855432737a7d95e48ec1e0ac25f4f",
         "type": "github"
       },
       "original": {
@@ -707,11 +707,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1797177419,
-        "narHash": "sha256-3EAQLxppR7fKfw/FfrNUsdJIOJNlXnMm8AxTev0aCjc=",
+        "lastModified": 1797233388,
+        "narHash": "sha256-jE5/J8i+xluiMavXoq3WQlc4rsYk9n4lMRaarpO5HuU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a4a880cbd364a7233ce188796602579055896ec8",
+        "rev": "e7681da520cd720b7825dbb784100393fd3a2dfe",
         "type": "github"
       },
       "original": {
