@@ -11,12 +11,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "proton-pass-cli";
-  version = "2.8.1";
+  version = "2.8.2";
   strictDeps = true;
 
   src = fetchurl {
     url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-x86_64";
-    hash = "sha256-11ic7iQybLjPg5Y26Xmvz8u+ZRisbI1dkD7GExBLG/4=";
+    hash = "sha256-wj3VrLWsvGamoZdBwuPzYIDpScLnU+I+z0ztlbjL5VU=";
   };
 
   nativeBuildInputs = [
