@@ -115,7 +115,7 @@
 - DMS greeter's runtime API depends on its source revision: the older pin uses `quickshell.package`, while newer
   revisions embed `duxQtRuntime.package` and reject the old option. Keep host CPU flags on both runtimes, building the
   pinned `dux-qt-runtime` through the host package set. Standalone Quickshell cannot replace the embedded library.
-  Keep greeter checks and completions enabled on generic builders: upstream's `qtbase.MaybeRunAndExit` loads the
+  Keep greeter checks and completions enabled on generic builders: upstream's `qtruntime.MaybeRunAndExit` loads the
   native library only for the `qs` subcommand, not the Go completion commands (verified in the upstream source).
 - GNOME Control Center provides the D-Bus GlobalShortcutsProvider, which Ghostty's global keybindings can activate even
   outside GNOME, and GNOME's backend needs GNOME Shell. Keep GlobalShortcuts on the local `niri-shortcuts` portal
