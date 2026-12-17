@@ -39,7 +39,6 @@ let
     nerd-fonts.noto
     nerd-fonts.symbols-only
     stix-two
-    xits-math
     twemoji-color-font
   ];
 in
