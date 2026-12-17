@@ -83,7 +83,7 @@
 # CI caching
 
 - Add explicitly cached applications to `mkHostEntries` in `flake.nix`, not only to the workflow's build targets: the
-  per-host Cachix pins retain those roots. Cache the configured DMS greeter `duxQtBase.package` there when that option
+  per-host Cachix pins retain those roots. Cache the configured DMS greeter `duxQtRuntime.package` there when that option
   exists: the later toplevel build does not upload it, and standalone Quickshell does not depend on it.
 - Shared checks must wait for host cache publication and authenticate even with `skipPush`: the cache is private.
   Include host AppArmor profile directories in the roots; generating their closure rules builds the applications.
@@ -113,8 +113,8 @@
 # Niri desktop
 
 - DMS greeter's runtime API depends on its source revision: the older pin uses `quickshell.package`, while newer
-  revisions embed `duxQtBase.package` and reject the old option. Keep host CPU flags on both runtimes, building the
-  pinned `dux-qt-base` through the host package set. Standalone Quickshell cannot replace the embedded library.
+  revisions embed `duxQtRuntime.package` and reject the old option. Keep host CPU flags on both runtimes, building the
+  pinned `dux-qt-runtime` through the host package set. Standalone Quickshell cannot replace the embedded library.
   Keep greeter checks and completions enabled on generic builders: upstream's `qtbase.MaybeRunAndExit` loads the
   native library only for the `qs` subcommand, not the Go completion commands (verified in the upstream source).
 - GNOME Control Center provides the D-Bus GlobalShortcutsProvider, which Ghostty's global keybindings can activate even

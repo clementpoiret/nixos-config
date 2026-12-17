@@ -268,9 +268,9 @@
                 path = cfg.config.environment.etc."apparmor.d".source;
               }
             ]
-            ++ pkgs-unstable.lib.optional (cfg.options.programs.dms-greeter ? duxQtBase) {
-              name = "${hostName}-dux-qt-base";
-              path = cfg.config.programs.dms-greeter.duxQtBase.package;
+            ++ pkgs-unstable.lib.optional (cfg.options.programs.dms-greeter ? duxQtRuntime) {
+              name = "${hostName}-dux-qt-runtime";
+              path = cfg.config.programs.dms-greeter.duxQtRuntime.package;
             }
             # The aggregate modules tree would pull the cached kernel into this closure.
             ++ map (package: {

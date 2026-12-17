@@ -37,7 +37,7 @@ inspect the failed boot's greeter logs with
 from `journalctl --list-boots` if more than one boot was attempted.
 
 DMS greeter uses a host-optimized runtime: older source revisions launch
-Quickshell, while newer ones embed `dux-qt-base`. Both are built against the
+Quickshell, while newer ones embed `dux-qt-runtime`. Both are built against the
 host's Nixpkgs with its CPU target. The session shell independently uses
 host-optimized Quickshell; it cannot replace the greeter's embedded library.
 

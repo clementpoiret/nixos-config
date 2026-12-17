@@ -98,9 +98,9 @@ in
         ghostty-host = ghosttyHost;
         ghostty = ghosttyHost;
       }
-      // lib.optionalAttrs (inputs.dank-greeter.inputs ? dux-qt-base) {
-        dux-qt-base-host = cxxFor (
-          (inputs.dank-greeter.inputs.dux-qt-base.overlays.default prev prev).dux-qt-base
+      // lib.optionalAttrs (inputs.dank-greeter.inputs ? dux-qt-runtime) {
+        dux-qt-runtime-host = cxxFor (
+          (inputs.dank-greeter.inputs.dux-qt-runtime.overlays.default prev prev).dux-qt-runtime
         );
       }
     )

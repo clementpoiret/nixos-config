@@ -26,8 +26,8 @@ in
     configHome = "/home/${username}";
   }
   // (
-    if options.programs.dms-greeter ? duxQtBase then
-      { duxQtBase.package = pkgs.dux-qt-base-host; }
+    if options.programs.dms-greeter ? duxQtRuntime then
+      { duxQtRuntime.package = pkgs.dux-qt-runtime-host; }
     else
       { quickshell.package = pkgs.quickshell-host; }
   );
