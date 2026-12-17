@@ -4,6 +4,7 @@
   fetchurl,
   dpkg,
   asar,
+  jq,
   makeWrapper,
   electron,
   channel ? "stable",
@@ -24,6 +25,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     dpkg
     asar
+    jq
     makeWrapper
   ];
   dontConfigure = true;
@@ -32,7 +34,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # Electron's resources directory belongs to its runtime, not this application.
   preInstall = ''
     asar extract usr/lib/proton-mail/resources/app.asar tmp
-    substituteInPlace tmp/.webpack/main/index.js \
+    main="tmp/$(jq -er '.main' tmp/package.json)"
+    if [[ -d "$main" ]]; then
+      main="$main/index.js"
+    fi
+    substituteInPlace "$main" \
       --replace-fail "process.resourcesPath" "'$out/share/proton-mail'"
     asar pack tmp usr/lib/proton-mail/resources/app.asar
     rm -r tmp

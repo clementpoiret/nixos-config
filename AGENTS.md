@@ -24,10 +24,10 @@
 - Reuse Brave's builder from `nixpkgs-master` through the host's `callPackage`, not `master.brave`, so its runtime and
   graphics libraries use the same package set. `master` is added after the local overlay, so use `final.master` and
   append paths without string-coercing `pkgs.path` (verified by flake evaluation).
-- Keep Mail and Pass on nixpkgs' Electron so their AppArmor execution rules apply. Pass's ASAR `package.json` declares
-  its main entry: 1.44.0 points to a directory with `index.js`, while 1.45.0 points directly to `index.cjs`. Its native
-  `.node` modules must be unpacked from the ASAR and patched against `libxkbcommon` and `libgcc`; only its install
-  check, which loads them through Electron's ASAR resolver, exercises this.
+- Keep Mail and Pass on nixpkgs' Electron so their AppArmor execution rules apply. Their ASAR `package.json` declares
+  the main entry: Mail 1.16.1 and Pass 1.44.0 point to a directory with `index.js`, while Mail 1.17.0 and Pass 1.45.0
+  point directly to `index.cjs`. Pass's native `.node` modules must be unpacked from the ASAR and patched against
+  `libxkbcommon` and `libgcc`; only its install check, which loads them through Electron's ASAR resolver, exercises this.
 - Bridge's Go executable segfaults after patchelf 0.19.2. Keep the package-local 0.15.2 pin, its runtime version install
   check, and DEB signature verification.
 - Zotero's Gecko major must match `GECKO_VERSION_LINUX` in `app/config.sh` of `pkgs.zotero.src`; flake evaluation does
