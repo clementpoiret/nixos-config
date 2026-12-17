@@ -5,11 +5,10 @@
 }:
 let
   skillNames = [
-    "cross-agent"
     "jujutsu"
-    "optimize"
     "precision-review"
     "simplify"
+    "implement-design"
   ];
   skillDirectories = [
     ".agents/skills"
