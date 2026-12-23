@@ -1,7 +1,6 @@
 {
   inputs,
   lib,
-  options,
   pkgs,
   username,
   ...
@@ -24,13 +23,8 @@ in
     enable = true;
     compositor.name = "niri";
     configHome = "/home/${username}";
-  }
-  // (
-    if options.programs.dms-greeter ? duxQtRuntime then
-      { duxQtRuntime.package = pkgs.dux-qt-runtime-host; }
-    else
-      { quickshell.package = pkgs.quickshell-host; }
-  );
+    duxQtRuntime.package = pkgs.greeter-qt-runtime-host;
+  };
 
   environment = {
     systemPackages = [

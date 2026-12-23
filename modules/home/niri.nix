@@ -590,7 +590,7 @@ in
   programs.dank-material-shell = {
     enable = true;
 
-    quickshell.package = pkgs.quickshell-host;
+    duxQtRuntime.package = pkgs.dms-qt-runtime-host;
 
     niri = {
       # enableKeybinds = true;

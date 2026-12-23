@@ -260,18 +260,18 @@
                 path = cfg.pkgs.niri-host;
               }
               {
-                name = "${hostName}-quickshell";
-                path = cfg.pkgs.quickshell-host;
+                name = "${hostName}-dms-qt-runtime";
+                path = cfg.pkgs.dms-qt-runtime-host;
+              }
+              {
+                name = "${hostName}-greeter-qt-runtime";
+                path = cfg.pkgs.greeter-qt-runtime-host;
               }
               {
                 name = "${hostName}-apparmor-profiles";
                 path = cfg.config.environment.etc."apparmor.d".source;
               }
             ]
-            ++ pkgs-unstable.lib.optional (cfg.options.programs.dms-greeter ? duxQtRuntime) {
-              name = "${hostName}-dux-qt-runtime";
-              path = cfg.config.programs.dms-greeter.duxQtRuntime.package;
-            }
             # The aggregate modules tree would pull the cached kernel into this closure.
             ++ map (package: {
               name = "${hostName}-${pkgs-unstable.lib.getName package}";
