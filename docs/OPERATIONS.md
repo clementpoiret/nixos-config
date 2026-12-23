@@ -143,8 +143,8 @@ are pulled from configured binary caches; curated runtime closures are uploaded
 and the current optimized roots are pinned in Cachix. The roots include each
 host's AppArmor profile directory and its referenced application closures, so
 policy checks do not rebuild those applications on another runner. They also
-include the host-optimized `dux-qt-runtime` selected by DMS greeter when it uses
-the embedded runtime. Shared checks use the host jobs' token to access the
+include the host-optimized `dux-qt-runtime` builds embedded in DMS and its
+greeter. Shared checks use the host jobs' token to access the
 private cache. A failed selected-output
 build still uploads its completed root members when the runner remains available;
 only complete roots replace the host pins. An abrupt runner shutdown can prevent

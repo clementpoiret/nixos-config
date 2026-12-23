@@ -1,7 +1,7 @@
 {
   "stable": {
-    "version": "1.16.1",
-    "hash": "sha512-XiWFSZNR6vAlrdB3gj46hCgzxXkiJ0p2BaypP1akr3WEEzYmuGn/5uENuB4rggBLnRIrIp2f1Tzhs3volMUZBQ=="
+    "version": "1.17.0",
+    "hash": "sha512-bNJjrKmYX7jd3IEYvPlI86x5inLYA1qg685ifEGrkcNh8aBTyEmknN8qUSvXNWvHzlUpRTgAAorXhbppoXDwnQ=="
   },
   "beta": {
     "version": "1.17.0",

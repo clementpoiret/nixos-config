@@ -69,7 +69,10 @@ in
     (
       _final: prev:
       let
-        quickshellHost = cxxFor prev.quickshell;
+        # DMS and its greeter embed separately pinned runtimes. Optimize only that
+        # library; its dependencies stay on the cached generic builds.
+        duxQtRuntimeFor =
+          input: cxxFor (input.inputs.dux-qt-runtime.overlays.default prev prev).dux-qt-runtime;
         niriBuildTools = inputs.niri.packages.${prev.stdenv.buildPlatform.system}.niri-unstable;
         # Build the pinned source with the host libraries: Mesa is loaded from
         # /run/opengl-driver and can require a newer glibc than flake packages use.
@@ -87,8 +90,8 @@ in
           ghostty = ghosttyHost;
         };
 
-        quickshell-host = quickshellHost;
-        quickshell = quickshellHost;
+        dms-qt-runtime-host = duxQtRuntimeFor inputs.dms;
+        greeter-qt-runtime-host = duxQtRuntimeFor inputs.dank-greeter;
 
         niri-host = niriHost;
         niri-build-tools = niriBuildTools;
@@ -97,11 +100,6 @@ in
 
         ghostty-host = ghosttyHost;
         ghostty = ghosttyHost;
-      }
-      // lib.optionalAttrs (inputs.dank-greeter.inputs ? dux-qt-runtime) {
-        dux-qt-runtime-host = cxxFor (
-          (inputs.dank-greeter.inputs.dux-qt-runtime.overlays.default prev prev).dux-qt-runtime
-        );
       }
     )
   ];
