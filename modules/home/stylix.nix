@@ -54,5 +54,7 @@
     targets.gtk.colors.enable = false;
     targets.neovim.enable = false;
     targets.qt.enable = false;
+    # Its module still defines the renamed `river` option, which warns even when River is disabled.
+    targets.river.enable = false;
   };
 }

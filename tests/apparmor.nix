@@ -81,7 +81,7 @@ pkgs.testers.runNixOSTest {
         username = "test";
       };
 
-      system.stateVersion = "26.05";
+      system.stateVersion = "26.11";
       # apparmor.service compiles one policy per core.
       virtualisation.cores = 4;
       hardware.graphics = {
@@ -178,7 +178,7 @@ pkgs.testers.runNixOSTest {
         users.test = {
           imports = [ ../modules/home/apparmor.nix ];
           home = {
-            stateVersion = "26.05";
+            stateVersion = "26.11";
             packages = [
               pkgs.agent-container-tools
               claudeFixture
