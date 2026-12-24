@@ -190,6 +190,7 @@ in
 
       # Package Management
       nix-prefetch-github # Prefetch GitHub repository hashes for Nix
+      python3 # Global interpreter for scripts and shebangs
       uv # Python package installer/resolver (Astral)
 
       # Version Control
