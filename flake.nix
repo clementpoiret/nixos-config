@@ -199,6 +199,18 @@
             sphinxBuilders = "html man";
           });
 
+          # Nixpkgs' new metadata check rejects v0.1.1, which still declares 0.1.0, and
+          # Proton VPN, whose Python project is named proton-vpn-gtk-app.
+          npm-lockfile-fix = prev.npm-lockfile-fix.overrideAttrs { dontCheckPythonMetadata = true; };
+          proton-vpn = prev.proton-vpn.overrideAttrs { dontCheckPythonMetadata = true; };
+
+          # devenv's Nix 2.35 fork does not compile against the git components' libgit2 2.0.
+          devenv = prev.devenv.override {
+            nixVersions = prev.nixVersions // {
+              nixComponents_git = prev.nixVersions.nixComponents_2_35;
+            };
+          };
+
           # The pinned niri-flake package still requires libdisplay-info 0.2.
           libdisplay-info_0_2 = final.callPackage ./pkgs/libdisplay-info_0_2 { };
         })
